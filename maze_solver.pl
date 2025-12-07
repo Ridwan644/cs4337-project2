@@ -32,3 +32,60 @@ count_in_row([Cell|Rest], Cell, Count) :-
     Count is RestCount + 1.
 count_in_row([_|Rest], Cell, Count) :-
     count_in_row(Rest, Cell, Count).
+
+%sesion 2 find start position 
+% Finds the coordinates of the start cell 's'
+% Row and Col are 0-indexed (Row 0 is top, Col 0 is left)
+%
+% Example:
+%   Maze = [[w, s, w],
+%           [f, f, e]]
+%   find_start(Maze, R, C) → R = 0, C = 1
+find_start(Maze, Row, Col) :-
+    find_start_helper(Maze, 0, Row, Col).
+
+% find_start_helper(+Maze, +CurrentRow, -Row, -Col)
+% Recursive helper that tracks which row index we're examining
+% CurrentRow keeps track of the current row number as we recurse
+find_start_helper([CurrentRow|_], RowIndex, RowIndex, Col) :-
+    find_in_row(CurrentRow, s, 0, Col),
+    !.  % Cut - stop once we find the start
+find_start_helper([_|Rest], RowIndex, Row, Col) :-
+    NextIndex is RowIndex + 1,
+    find_start_helper(Rest, NextIndex, Row, Col).
+
+% find_in_row(+Row, +Cell, +CurrentCol, -Col)
+% Finds the column index of a specific cell in a row
+% CurrentCol tracks the column index as we recurse through the row
+%
+% Example:
+%   find_in_row([w, s, f], s, 0, Col) → Col = 1
+find_in_row([s|_], s, ColIndex, ColIndex) :- !.
+find_in_row([_|Rest], Cell, ColIndex, Col) :-
+    NextIndex is ColIndex + 1,
+    find_in_row(Rest, Cell, NextIndex, Col).
+
+% get_cell(+Maze, +Row, +Col, -Cell)
+% Retrieves the cell value at the specified coordinates
+% Uses nth0/3 for 0-indexed list access
+%
+% Example:
+%   Maze = [[w, s, w], [f, f, e]]
+%   get_cell(Maze, 0, 1, Cell) → Cell = s
+%   get_cell(Maze, 1, 2, Cell) → Cell = e
+get_cell(Maze, Row, Col, Cell) :-
+    nth0(Row, Maze, RowList),      % Get the row at index Row
+    nth0(Col, RowList, Cell).       % Get the cell at index Col in that row
+
+% valid_position(+Maze, +Row, +Col)
+% Checks if the given coordinates are within the maze boundaries
+% Succeeds if position is valid, fails otherwise
+
+valid_position(Maze, Row, Col) :-
+    Row >= 0,                       % Row must be non-negative
+    Col >= 0,                       % Col must be non-negative
+    length(Maze, NumRows),          % Get total number of rows
+    Row < NumRows,                  % Row must be less than total rows
+    nth0(Row, Maze, RowList),       % Get the specific row
+    length(RowList, NumCols),       % Get number of columns in that row
+    Col < NumCols.                  % Col must be less than total columns

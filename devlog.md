@@ -1,5 +1,6 @@
 Development Log - CS4337 Project 2
-December 6th: 10:44PM (Saturday)
+
+## December 6th: 10:44PM (Saturday)
 Initial Thoughts: 
 I am beginning Project 2, which requires me to implement a Prolog Maze solver. 
 The core requirement is creating a find_exit/2 predicate that can solve mazes represented as 2d Lists. 
@@ -53,3 +54,26 @@ Next Session Plans:
 - Create helper predicates for accessing cells at specific coordinates
 - Understand the coordinate system (0-indexed rows and columns)
 - Test finding start positions in various mazes
+
+## December 7th: 3:44PM (Saturday)
+### Thoughts So Far
+
+After completing Session 1, I have a working maze validator that can count cells recursively. I understand how recursion works - breaking down a problem into smaller pieces until we hit a base case, then building the answer back up.
+
+Now I need to actually FIND where things are in the maze. Session 1 only counted cells, but now I need to know their positions (row and column). This will be crucial for later when I need to move around the maze.
+
+I'm thinking about how coordinates work:
+- Rows are indexed from top to bottom (0, 1, 2, ...)
+- Columns are indexed from left to right (0, 1, 2, ...)
+- I'll need to track both row index and column index as I search
+
+### Session 2 Goals
+
+For this session, I plan to:
+1. Implement `find_start/3` to locate the start cell's coordinates
+2. Create `get_cell/4` to retrieve a cell at specific (Row, Col)
+3. Implement `valid_position/3` to check if coordinates are within bounds
+4. Understand how to use `nth0/3` for 0-indexed list access
+5. Test finding start positions in various mazes
+
+I expect this to be easier than Session 1 since I now understand recursion. The main challenge will be tracking TWO indices (row and column) instead of just counting.
