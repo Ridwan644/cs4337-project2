@@ -77,3 +77,23 @@ For this session, I plan to:
 5. Test finding start positions in various mazes
 
 I expect this to be easier than Session 1 since I now understand recursion. The main challenge will be tracking TWO indices (row and column) instead of just counting.
+
+### Session 2 Reflection
+
+**What I accomplished:**
+Today I implemented the position-finding predicates. I can now locate where the start cell is in the maze and access any cell by its coordinates. I added find_start/3, get_cell/4, and valid_position/3.
+
+**How it works:**
+The find_start predicate searches through the maze recursively, keeping track of both row and column indices as it goes. When it finds the 's' cell, it returns those coordinates. I learned about nth0/3, which is a built-in Prolog predicate that accesses list elements by index. I use it twice - once to get the row, then again to get the specific cell in that row.
+
+**Testing results:**
+All my tests passed. The start positions came back correct for all the test mazes. The get_cell predicate retrieves the right values, and valid_position correctly identifies when coordinates are out of bounds.
+
+**Challenges:**
+I had a syntax error at first - I was missing a closing parenthesis on one of the lines. It took a bit to figure out what was wrong. Also, remembering that coordinates start at 0 instead of 1 required some mental adjustment. Tracking two indices at once (row and column) was more complex than just counting in Session 1.
+
+**What I learned:**
+I'm getting more comfortable with recursion in Prolog. Adding an extra parameter to track state (like the current row index) is a useful pattern. The coordinate system has (0,0) at the top-left, with rows increasing downward and columns increasing to the right.
+
+**Next session:**
+I'll work on movement - calculating new coordinates when moving in the four directions. Up should decrease the row, down increases it, left decreases column, and right increases it. I'll need to make sure moves don't go through walls or off the edge of the maze.
