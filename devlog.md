@@ -1,6 +1,7 @@
 Development Log - CS4337 Project 2
 
 ## December 6th: 10:44PM (Saturday)
+### SESSION 1 
 Initial Thoughts: 
 I am beginning Project 2, which requires me to implement a Prolog Maze solver. 
 The core requirement is creating a find_exit/2 predicate that can solve mazes represented as 2d Lists. 
@@ -55,6 +56,7 @@ Next Session Plans:
 - Understand the coordinate system (0-indexed rows and columns)
 - Test finding start positions in various mazes
 
+#### SESSION 2  
 ## December 7th: 3:44PM (Saturday)
 ### Thoughts So Far
 
@@ -98,6 +100,8 @@ I'm getting more comfortable with recursion in Prolog. Adding an extra parameter
 **Next session:**
 I'll work on movement - calculating new coordinates when moving in the four directions. Up should decrease the row, down increases it, left decreases column, and right increases it. I'll need to make sure moves don't go through walls or off the edge of the maze.
 
+
+#### SESSION 3: 
 ## December 8, 2025 1:37 Am 
 ### Thoughts So Far
 
@@ -119,3 +123,23 @@ For this session, I plan to:
 3. Create a predicate to validate that a move is legal (not a wall, not out of bounds)
 4. Test movement from various positions in the maze
 5. Make sure I can determine all valid moves from any given position
+
+### Session 3 Reflection
+
+**What I accomplished:**
+I implemented movement logic for all four directions. I can now calculate new coordinates when moving up, down, left, or right, and validate whether a move is legal. I added try_move/6 which handles the direction and calculates the new position, and valid_move/3 which checks if a position is safe to move to.
+
+**How it works:**
+The try_move predicate has four rules, one for each direction. Each rule does simple arithmetic to calculate the new position - up decreases row, down increases row, left decreases column, right increases column. Then it calls valid_move to make sure the new position is within bounds and not a wall. The valid_move predicate reuses my valid_position and get_cell predicates from Session 2, which felt satisfying since I could build on what I already had.
+
+**Testing results:**
+All the movement tests passed. Moving right from the start in simple_map works correctly. Moving in invalid directions (like left or up from the start) correctly fails. Testing from position (1,1) in basic_map showed that up and left work but down and right hit walls, which matches what the maze actually looks like.
+
+**Challenges:**
+At first I had to really think about which direction increases vs decreases which coordinate. I kept wanting to think of it like a normal graph where up increases, but in this coordinate system up actually decreases the row number. Once I drew it out on paper with the row and column numbers labeled, it made more sense. The actual coding was pretty straightforward once I understood the coordinate system.
+
+**What I learned:**
+Building on previous work makes things easier - I could reuse valid_position and get_cell instead of writing everything from scratch. Simple arithmetic for movement (just adding or subtracting 1) can be powerful when combined with validation logic. The coordinate system where (0,0) is top-left takes some getting used to but is standard in programming.
+
+**Next session:**
+Session 4 is the big one - implementing the actual pathfinding algorithm. I'll need to put together everything from Sessions 1-3: validation, finding the start, and movement. I'll use depth-first search with backtracking to try different paths through the maze until I find one that reaches the exit. This will be the most complex part of the project.
