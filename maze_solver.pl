@@ -89,3 +89,31 @@ valid_position(Maze, Row, Col) :-
     nth0(Row, Maze, RowList),       % Get the specific row
     length(RowList, NumCols),       % Get number of columns in that row
     Col < NumCols.                  % Col must be less than total columns
+
+
+% Directions: up, down, left, right
+try_move(Maze, Row, Col, up, NewRow, Col) :-
+    NewRow is Row - 1,
+    valid_move(Maze, NewRow, Col).
+
+try_move(Maze, Row, Col, down, NewRow, Col) :-
+    NewRow is Row + 1,
+    valid_move(Maze, NewRow, Col).
+
+try_move(Maze, Row, Col, left, Row, NewCol) :-
+    NewCol is Col - 1,
+    valid_move(Maze, Row, NewCol).
+
+try_move(Maze, Row, Col, right, Row, NewCol) :-
+    NewCol is Col + 1,
+    valid_move(Maze, Row, NewCol).
+
+% valid_move(+Maze, +Row, +Col)
+% Checks if a move to the given position is valid
+% A move is valid if:
+%   1. The position is within maze bounds
+%   2. The cell is not a wall (w)
+valid_move(Maze, Row, Col) :-
+    valid_position(Maze, Row, Col),
+    get_cell(Maze, Row, Col, Cell),
+    Cell \= w.
