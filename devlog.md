@@ -97,3 +97,25 @@ I'm getting more comfortable with recursion in Prolog. Adding an extra parameter
 
 **Next session:**
 I'll work on movement - calculating new coordinates when moving in the four directions. Up should decrease the row, down increases it, left decreases column, and right increases it. I'll need to make sure moves don't go through walls or off the edge of the maze.
+
+## December 8, 2025 1:37 Am 
+### Thoughts So Far
+
+After Session 2, I can now find positions in the maze and access cells by coordinates. The next logical step is to implement movement - actually calculating where you end up when you move in a direction.
+
+I need to understand how coordinates change with each movement:
+- Up should decrease the row (moving toward row 0)
+- Down should increase the row (moving away from row 0)
+- Left should decrease the column (moving toward column 0)
+- Right should increase the column (moving away from column 0)
+
+I also need to validate moves - not every direction from every position is valid. I can't move through walls, and I can't move off the edge of the maze. Luckily I already have valid_position and get_cell from Session 2, so I can use those.
+
+### Session 3 Goals
+
+For this session, I plan to:
+1. Understand the coordinate system and how movement changes coordinates
+2. Implement movement calculation for all 4 directions
+3. Create a predicate to validate that a move is legal (not a wall, not out of bounds)
+4. Test movement from various positions in the maze
+5. Make sure I can determine all valid moves from any given position
