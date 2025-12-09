@@ -1,11 +1,14 @@
+:- use_module(library(lists)).
 % CS4337 Project 2 - Maze Solver
 % Author: Ridwan Galib
 % Date: December 6, 2025
 
-% Main predicate (incomplete for now)
-find_exit(Maze, _Actions) :-
-    validate_maze(Maze).
-
+% Main predicate 
+% Main predicate - NOW COMPLETE!
+find_exit(Maze, Actions) :-
+    validate_maze(Maze),
+    find_start(Maze, StartRow, StartCol),
+    solve_maze(Maze, StartRow, StartCol, [], Actions).
 % validate_maze(+Maze)
 % Checks if maze has exactly 1 start and at least 1 exit
 validate_maze(Maze) :-
@@ -117,3 +120,38 @@ valid_move(Maze, Row, Col) :-
     valid_position(Maze, Row, Col),
     get_cell(Maze, Row, Col, Cell),
     Cell \= w.
+% Base case: Current cell is an exit - we're done!
+solve_maze(Maze, Row, Col, _, []) :-
+    get_cell(Maze, Row, Col, e),
+    !.
+
+% Recursive case: Current cell is start or floor, try to find path
+solve_maze(Maze, Row, Col, Visited, Actions) :-
+    get_cell(Maze, Row, Col, Cell),
+    (Cell = s ; Cell = f),              % Must be on start or floor
+    \+ member((Row, Col), Visited),     % Haven't visited this cell yet
+    try_moves(Maze, Row, Col, [(Row, Col)|Visited], Actions).
+
+% try_moves(+Maze, +Row, +Col, +Visited, -Actions)
+% Tries to move in each direction and recursively solve from new position
+% Prolog's backtracking automatically tries all directions
+%
+% Try moving UP
+try_moves(Maze, Row, Col, Visited, [up|Rest]) :-
+    try_move(Maze, Row, Col, up, NewRow, NewCol),
+    solve_maze(Maze, NewRow, NewCol, Visited, Rest).
+
+% Try moving DOWN
+try_moves(Maze, Row, Col, Visited, [down|Rest]) :-
+    try_move(Maze, Row, Col, down, NewRow, NewCol),
+    solve_maze(Maze, NewRow, NewCol, Visited, Rest).
+
+% Try moving LEFT
+try_moves(Maze, Row, Col, Visited, [left|Rest]) :-
+    try_move(Maze, Row, Col, left, NewRow, NewCol),
+    solve_maze(Maze, NewRow, NewCol, Visited, Rest).
+
+% Try moving RIGHT
+try_moves(Maze, Row, Col, Visited, [right|Rest]) :-
+    try_move(Maze, Row, Col, right, NewRow, NewCol),
+    solve_maze(Maze, NewRow, NewCol, Visited, Rest).
