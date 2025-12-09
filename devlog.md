@@ -143,3 +143,31 @@ Building on previous work makes things easier - I could reuse valid_position and
 
 **Next session:**
 Session 4 is the big one - implementing the actual pathfinding algorithm. I'll need to put together everything from Sessions 1-3: validation, finding the start, and movement. I'll use depth-first search with backtracking to try different paths through the maze until I find one that reaches the exit. This will be the most complex part of the project.
+
+
+## December 9th: Tuesay 12:31 AM 
+### Thoughts So Far
+
+I've completed the foundation work in Sessions 1-3. I can validate mazes, find positions, and calculate movement. Now comes the challenging part - actually finding a path from start to exit.
+
+This is where I'll implement depth-first search. The idea is to start at the 's' cell and try moving in each direction. If a direction leads to the exit, great! If not, I'll recursively try from that new position. I need to track where I've been so I don't go in circles.
+
+I'm a bit nervous about this session because it's the most complex algorithm. I'll need to think carefully about:
+- The base case (when do I stop recursing?)
+- The recursive case (how do I try different paths?)
+- How to track visited cells
+- How to build up the action list as I find the solution
+
+I know Prolog's backtracking will help - if one path doesn't work, it'll automatically try another. That's the power of Prolog for this kind of problem.
+
+### Session 4 Goals
+
+For this session, I plan to:
+1. Update find_exit/2 to actually call the solving algorithm (not just validation)
+2. Implement solve_maze/5 with proper base case (reaching exit)
+3. Implement try_moves/4 to attempt all four directions
+4. Add visited tracking to prevent infinite loops
+5. Build the action list as I recursively find the path
+6. Test with simple mazes first, then more complex ones
+
+This is the core of the project. Once this works, I'll have a complete maze solver.
