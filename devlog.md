@@ -205,3 +205,15 @@ For this session, I plan to:
 6. Ensure the code is ready for final cleanup
 
 This is about building confidence that the solver is solid and won't break on unexpected input.
+
+### Session 5 Reflection
+
+**What I accomplished:**
+I ran comprehensive tests on all the provided example mazes. Every valid maze solved correctly, and every invalid maze failed as expected. The solver handles simple mazes, complex mazes, and correctly rejects bad inputs.
+
+**Testing results:**
+All three valid example mazes (simple_map, basic_map, basic_map2) solved successfully. All four bad mazes correctly failed validation. The solutions I got matched what I expected from manually tracing through the mazes. The display_map integration works nicely for visualizing the mazes before solving them.
+
+**What I learned:**
+The solver is robust. The validation catches problems before any pathfinding happens, which is good design. The depth-first search finds valid paths consistently. I'm confident this code will work on the cs1/cs2 machines since it uses only standard Prolog features.
+
