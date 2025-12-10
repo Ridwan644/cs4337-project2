@@ -192,3 +192,16 @@ This algorithm explores one path completely before trying another. When it hits 
 
 **What I learned:**
 Prolog's backtracking is powerful for search problems. You just define the rules and Prolog explores the search space automatically. Tracking state through recursion (the visited list) is a key pattern. The member/2 predicate needs to be imported even though it feels like it should be built-in. Building solutions during the return from recursion is a natural pattern in Prolog.
+
+## December 10, 2025 3:04 PM 
+### Session 5 Goals
+
+For this session, I plan to:
+1. Test with all provided example mazes
+2. Test edge cases (1x1 maze, mazes with multiple exits, long paths)
+3. Verify error handling (invalid mazes fail correctly)
+4. Make sure the solver handles various maze configurations
+5. Document any issues found and fix them
+6. Ensure the code is ready for final cleanup
+
+This is about building confidence that the solver is solid and won't break on unexpected input.
