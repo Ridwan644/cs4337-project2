@@ -1,16 +1,38 @@
 :- use_module(library(lists)).
 % CS4337 Project 2 - Maze Solver
 % Author: Ridwan Galib
-% Date: December 6, 2025
+% Date: December 2025
+% ==============================================================================
+% This program solves mazes using depth-first search with backtracking.
+% The main predicate find_exit/2 takes a maze and returns a list of actions
+% that lead from the start position to any exit position.
 
-% Main predicate 
-% Main predicate - NOW COMPLETE!
+% MAIN PREDICATE
+% find_exit(+Maze, ?Actions)
+% Solves a maze by finding a path from start to exit.
+%
+% Parameters:
+%   Maze - List of rows, where each row is a list of cells (f, w, s, e)
+%   Actions - List of directional moves (up, down, left, right)
+%
+% The predicate works in two modes:
+%   1. Generate mode: Actions unbound - finds and returns a solution
+%   2. Verify mode: Actions bound - checks if given actions solve the maze
+%
+% Example:
+%   ?- simple_map(M), find_exit(M, A).
+%   A = [right, right].
 find_exit(Maze, Actions) :-
     validate_maze(Maze),
     find_start(Maze, StartRow, StartCol),
     solve_maze(Maze, StartRow, StartCol, [], Actions).
+
 % validate_maze(+Maze)
-% Checks if maze has exactly 1 start and at least 1 exit
+% Validates that the maze structure is legal:
+%   - Maze is not empty
+%   - First row is not empty
+%   - Has exactly one start cell (s)
+%   - Has at least one exit cell (e)
 validate_maze(Maze) :-
     Maze \= [],
     Maze = [FirstRow|_],
@@ -21,6 +43,8 @@ validate_maze(Maze) :-
     ExitCount >= 1.
 
 % count_cells(+Maze, +Cell, -Count)
+% Counts the total number of cells of a specific type in the entire maze.
+% Uses recursion to sum counts from each row.count_cells([], _, 0).
 count_cells([], _, 0).
 count_cells([Row|Rest], Cell, Count) :-
     count_in_row(Row, Cell, RowCount),
@@ -36,13 +60,13 @@ count_in_row([Cell|Rest], Cell, Count) :-
 count_in_row([_|Rest], Cell, Count) :-
     count_in_row(Rest, Cell, Count).
 
-%sesion 2 find start position 
-% Finds the coordinates of the start cell 's'
-% Row and Col are 0-indexed (Row 0 is top, Col 0 is left)
+% SESSION 2: FINDING START POSITION
+% find_start(+Maze, -Row, -Col)
+% Finds the coordinates of the start cell 's' in the maze.
+% Row and Col are 0-indexed (Row 0 is top, Col 0 is left).
 %
 % Example:
-%   Maze = [[w, s, w],
-%           [f, f, e]]
+%   Maze = [[w, s, w], [f, f, e]]
 %   find_start(Maze, R, C) → R = 0, C = 1
 find_start(Maze, Row, Col) :-
     find_start_helper(Maze, 0, Row, Col).
