@@ -171,3 +171,24 @@ For this session, I plan to:
 6. Test with simple mazes first, then more complex ones
 
 This is the core of the project. Once this works, I'll have a complete maze solver.
+December 9, 2025 7:28 PM 
+**What I accomplished:**
+This was the big session - I implemented the actual pathfinding algorithm. I updated find_exit/2 to call the solver, implemented solve_maze/5 using depth-first search, and created try_moves/4 to attempt movement in all four directions. The maze solver is now fully functional and can find paths from start to exit.
+
+**How it works:**
+The algorithm uses depth-first search with backtracking. Starting from the 's' cell, it tries moving in each direction (up, down, left, right). For each valid move, it recursively tries to solve from that new position. It tracks visited cells in a list to avoid going in circles. When it reaches an 'e' cell, that's the base case - it returns an empty action list and starts building the solution as the recursion unwinds. Each successful move gets prepended to the action list as we return.
+
+**The breakthrough moment:**
+When I first tested simple_map and got [right, right] back, that was incredible. Seeing the algorithm actually work after building all the pieces over four sessions felt really satisfying. Then watching it solve basic_map with [down, left, down] confirmed the algorithm handles more complex mazes too.
+
+**Testing results:**
+All the important tests passed. Simple_map solves to [right, right]. Basic_map solves to [down, left, down]. The solver correctly verifies that [right, right] is valid for simple_map and correctly rejects [left, left] as invalid. Bad mazes with wrong numbers of starts correctly fail validation before any pathfinding happens.
+
+**Challenges:**
+I had several technical issues to work through. First there was a syntax error where I had a period after validate_maze instead of a comma, which broke the whole predicate. Then I had _Actions in the parameter but Actions in the body - that mismatch caused singleton variable errors. The biggest issue was forgetting to import the lists library, which is needed for the member/2 predicate. Once I added use_module(library(lists)) at the top, everything worked.
+
+**Understanding depth-first search:**
+This algorithm explores one path completely before trying another. When it hits a dead end, Prolog's built-in backtracking automatically tries a different direction. The visited list is crucial - without it, the solver would go in circles forever. The way the action list builds during the return from recursion is elegant - each level adds its move to the front of what comes after.
+
+**What I learned:**
+Prolog's backtracking is powerful for search problems. You just define the rules and Prolog explores the search space automatically. Tracking state through recursion (the visited list) is a key pattern. The member/2 predicate needs to be imported even though it feels like it should be built-in. Building solutions during the return from recursion is a natural pattern in Prolog.
